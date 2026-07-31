@@ -17,9 +17,9 @@ Y_TRAIN_PATH = PROCESSED_DIR / "y_train.csv"
 Y_TEST_PATH = PROCESSED_DIR / "y_test.csv"
 SCALER_PATH = PROCESSED_DIR / "scaler.joblib"
 
-# ---------------------------------------------------------------------------
+
 # Output paths
-# ---------------------------------------------------------------------------
+
 RESULTS_DIR = PROJECT_ROOT / "results"
 RESULTS_TABLE_PATH = RESULTS_DIR / "results.csv"
 CONFUSION_MATRICES_PATH = RESULTS_DIR / "confusion_matrices.joblib"
@@ -28,17 +28,15 @@ CLASSIFICATION_REPORTS_PATH = RESULTS_DIR / "classification_reports.txt"
 
 IMAGES_DIR = PROJECT_ROOT / "images"
 
-# ---------------------------------------------------------------------------
 # Feature selection (decided in EDA.ipynb)
-# ---------------------------------------------------------------------------
+
 TARGET_COL = "is_fraud"
 NUMERIC_FEATURES = ["amount", "device_risk_score", "ip_risk_score", "hour"]
 CATEGORICAL_FEATURES = ["country"]
 SELECTED_COLUMNS = NUMERIC_FEATURES + CATEGORICAL_FEATURES + [TARGET_COL]
 
-# ---------------------------------------------------------------------------
 # Train/test split & model hyperparameters
-# ---------------------------------------------------------------------------
+
 RANDOM_STATE = 42
 TEST_SIZE = 0.2
 CONTAMINATION = 0.05
@@ -48,11 +46,10 @@ KNN_K = 3
 
 MODEL_NAMES = {
     "isolation_forest": "Isolation Forest",
-    "LocalOutlierFactor": "LocalOutlierFactor",
-    "OneClassSVM": "OneClassSVM",
-    "KNN": "KNN",
+    "lof": "LocalOutlierFactor",
+    "ocsvm": "OneClassSVM",
+    "knn": "KNN",
 }
-
 
 def ensure_dirs():
     """Create every directory this config points to, if it doesn't exist yet."""

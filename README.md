@@ -47,3 +47,9 @@ compare_models.ipynb       <- loads results/, prints reports, builds comparison 
 - `train_time` and `test_time` are tracked separately per model, useful
   for picking a model under latency constraints (e.g. real-time
   inference vs. periodic retraining).
+
+### Conclusion and Model Recommendation
+
+Based on the experimental results, `Isolation Forest` and `KNN` are the top-performing anomaly detection models. <br>
+
+We will choose `KNN` model as it requires the least training time, making it advantageous in scenarios where frequent retraining is necessary to adapt to changes in data distribution or concept drift.
